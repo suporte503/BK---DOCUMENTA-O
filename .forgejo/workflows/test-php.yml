@@ -16,13 +16,15 @@ jobs:
     if: ${{ github.ref != 'refs/heads/l10n_development' }}
     runs-on: docker
     container:
-      image: docker.io/library/node:24-trixie
+      image: docker.io/setupphp/node:trixie
     strategy:
       matrix:
         php: ['8.2', '8.3', '8.4', '8.5']
     services:
       mysql:
         image: docker.io/library/mariadb:12.2.2-noble
+        options: --tmpfs /var/lib/mysql:rw
+        cmd: --innodb-flush-log-at-trx-commit=0 --innodb-flush-method=O_DIRECT --innodb-doublewrite=0 --innodb-buffer-pool-size=256M --skip-log-bin --sync-binlog=0
         env:
           MARIADB_USER: bookstack-test
           MARIADB_PASSWORD: bookstack-test
