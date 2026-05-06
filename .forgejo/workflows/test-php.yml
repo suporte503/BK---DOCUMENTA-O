@@ -24,7 +24,13 @@ jobs:
       mysql:
         image: docker.io/library/mariadb:12.2.2-noble
         options: --tmpfs /var/lib/mysql:rw
-        cmd: --innodb-flush-log-at-trx-commit=0 --innodb-flush-method=O_DIRECT --innodb-doublewrite=0 --innodb-buffer-pool-size=256M --skip-log-bin --sync-binlog=0
+        cmd:
+          - --innodb-flush-log-at-trx-commit=0
+          - --innodb-flush-method=O_DIRECT
+          - --innodb-doublewrite=0
+          - --innodb-buffer-pool-size=256M
+          - --skip-log-bin
+          - --sync-binlog=0
         env:
           MARIADB_USER: bookstack-test
           MARIADB_PASSWORD: bookstack-test
