@@ -47,7 +47,7 @@ jobs:
       uses: https://github.com/shivammathur/cache-extensions@v1
       with:
         php-version: ${{ matrix.php }}
-        extensions: ${{ env.phpextensions }}
+        extensions: '${{ env.phpextensions }}'
         key: ${{ env.phpextensioncachekey }}
 
     - name: Cache extensions
