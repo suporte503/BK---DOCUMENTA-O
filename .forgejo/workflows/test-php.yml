@@ -46,7 +46,7 @@ jobs:
       id: extcache
       uses: https://github.com/shivammathur/cache-extensions@v1
       with:
-        php-version: ${{ matrix.php-versions }}
+        php-version: ${{ matrix.php }}
         extensions: ${{ env.phpextensions }}
         key: ${{ env.phpextensioncachekey }}
 
