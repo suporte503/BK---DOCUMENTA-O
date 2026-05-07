@@ -37,7 +37,7 @@ jobs:
           MARIADB_DATABASE: bookstack-test
           MARIADB_ROOT_PASSWORD: password
     env:
-      phpextensions: gd, mbstring, json, curl, xml, mysql, ldap, gmp
+      phpextensions: gd,mbstring,json,curl,xml,mysql,ldap,gmp
       phpextensioncachekey: cache-v1
     steps:
     - uses: https://code.forgejo.org/actions/checkout@v6
@@ -47,7 +47,7 @@ jobs:
       uses: https://github.com/shivammathur/cache-extensions@v1
       with:
         php-version: ${{ matrix.php }}
-        extensions: '${{ env.phpextensions }}'
+        extensions: ${{ env.phpextensions }}
         key: ${{ env.phpextensioncachekey }}
 
     - name: Cache extensions
