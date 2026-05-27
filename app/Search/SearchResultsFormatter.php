@@ -37,16 +37,39 @@ class SearchResultsFormatter
             'preview_content' => $textContent,
         ];
 
+        $contentMatchRefs = [];
         foreach ($originalContentByNewAttribute as $attributeName => $content) {
             $targetLength = ($attributeName === 'preview_name') ? 0 : 260;
             $matchRefs = $this->getMatchPositions($content, $terms);
             $mergedRefs = $this->sortAndMergeMatchPositions($matchRefs);
             $formatted = $this->formatTextUsingMatchPositions($mergedRefs, $content, $targetLength);
             $entity->setAttribute($attributeName, new HtmlString($formatted));
+
+            if ($attributeName === 'preview_content') {
+                $contentMatchRefs = $mergedRefs;
+            }
         }
+
+        $entity->setAttribute('preview_url', $this->buildPreviewUrl($entity, $terms, $contentMatchRefs));
 
         $tags = $entity->relationLoaded('tags') ? $entity->tags->all() : [];
         $this->highlightTagsContainingTerms($tags, $terms);
+    }
+
+    /**
+     * Build a URL for the entity that includes the search terms as a query parameter.
+     * The frontend JS will use this to find and highlight matching text on the page.
+     */
+    protected function buildPreviewUrl(Entity $entity, array $terms, array $matchPositions): string
+    {
+        $baseUrl = $entity->getUrl();
+        if (empty($terms) || empty($matchPositions)) {
+            return $baseUrl;
+        }
+
+        $encodedTerms = array_map('urlencode', $terms);
+
+        return $baseUrl . '?search_terms=' . implode(',', $encodedTerms);
     }
 
     /**

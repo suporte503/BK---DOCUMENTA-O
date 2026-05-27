@@ -1,5 +1,5 @@
 <?php $type = $entity->getType(); ?>
-<a href="{{ $entity->getUrl() }}"
+<a href="{{ $entity->preview_url ?? $entity->getUrl() }}"
    class="{{$type}} {{$type === 'page' && $entity->draft ? 'draft' : ''}} {{$classes ?? ''}} entity-list-item"
    data-entity-type="{{$type}}"
    data-entity-id="{{$entity->id}}">

@@ -120,6 +120,10 @@
   a {
     text-decoration: underline;
   }
+
+  mark.search-term-highlight {
+    @include mixins.lightDark(background-color, #f5cc58, #fff4d0);
+  }
 }
 
 // This is seperated out so we can target it out-of-editor by default

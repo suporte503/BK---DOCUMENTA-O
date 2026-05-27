@@ -29,6 +29,57 @@ function addNavObserver(headings) {
     }
 }
 
+function highlightSearchTerms(terms) {
+    const el = document.querySelector('.page-content');
+    if (!el) return;
+
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    for (const node of nodes) {
+        const text = node.textContent;
+        const lowerText = text.toLowerCase();
+        const parent = node.parentElement;
+        if (!parent) continue;
+
+        const matches = [];
+        for (const term of terms) {
+            const lowerTerm = term.toLowerCase();
+            let idx = 0;
+            while (true) {
+                idx = lowerText.indexOf(lowerTerm, idx);
+                if (idx === -1) break;
+                matches.push({start: idx, end: idx + term.length});
+                idx += term.length;
+            }
+        }
+
+        if (matches.length === 0) continue;
+
+        const fragment = document.createDocumentFragment();
+        let pos = 0;
+
+        for (const match of matches) {
+            if (match.start < pos) continue;
+            if (match.start > pos) {
+                fragment.appendChild(document.createTextNode(text.slice(pos, match.start)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-term-highlight';
+            mark.textContent = text.slice(match.start, match.end);
+            fragment.appendChild(mark);
+            pos = match.end;
+        }
+
+        if (pos < text.length) {
+            fragment.appendChild(document.createTextNode(text.slice(pos)));
+        }
+
+        parent.replaceChild(fragment, node);
+    }
+}
+
 export class PageDisplay extends Component {
 
     setup() {
@@ -37,6 +88,16 @@ export class PageDisplay extends Component {
 
         window.importVersioned('code').then(Code => Code.highlight());
         this.setupNavHighlighting();
+
+        const params = new URLSearchParams(window.location.search);
+        const searchTerms = params.get('search_terms');
+        if (searchTerms) {
+            highlightSearchTerms(searchTerms.split(','));
+            const firstMatch = document.querySelector('.page-content mark.search-term-highlight');
+            if (firstMatch) {
+                firstMatch.scrollIntoView({behavior: 'smooth'});
+            }
+        }
 
         // Check the hash on load
         if (window.location.hash) {
