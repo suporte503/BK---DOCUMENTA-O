@@ -86,11 +86,11 @@ return [
 
     // Imports
     'import_create' => 'креиран увоз',
-    'import_create_notification' => 'Import successfully uploaded',
+    'import_create_notification' => 'Увоз је успешно постављен',
     'import_run' => 'ажуриран увоз',
-    'import_run_notification' => 'Content successfully imported',
-    'import_delete' => 'deleted import',
-    'import_delete_notification' => 'Import successfully deleted',
+    'import_run_notification' => 'Садржај је успешно увезен',
+    'import_delete' => 'избрисан увоз',
+    'import_delete_notification' => 'Увоз је успешно избрисан',
 
     // Users
     'user_create' => 'креирао корисника',
@@ -130,12 +130,12 @@ return [
     'comment_delete'              => 'обрисан коментар',
 
     // Sort Rules
-    'sort_rule_create' => 'created sort rule',
-    'sort_rule_create_notification' => 'Sort rule successfully created',
-    'sort_rule_update' => 'updated sort rule',
-    'sort_rule_update_notification' => 'Sort rule successfully updated',
-    'sort_rule_delete' => 'deleted sort rule',
-    'sort_rule_delete_notification' => 'Sort rule successfully deleted',
+    'sort_rule_create' => 'напраљено је правило слагања',
+    'sort_rule_create_notification' => 'Правило слагања је успешно направљено',
+    'sort_rule_update' => 'ажурирано је правило слагања',
+    'sort_rule_update_notification' => 'Правило слагања је успешно ажурирано',
+    'sort_rule_delete' => 'избрисано је правило слагања',
+    'sort_rule_delete_notification' => 'Правило слагања је успешно избрисано',
 
     // Other
     'permissions_update'          => 'ажуриране дозволе',

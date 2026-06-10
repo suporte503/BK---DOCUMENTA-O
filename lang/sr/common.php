@@ -31,7 +31,7 @@ return [
     'update' => 'Ажурирање',
     'edit' => 'Уреди',
     'archive' => 'Архивирај',
-    'unarchive' => 'Un-Archive',
+    'unarchive' => 'Деархивирај',
     'sort' => 'Разврстај',
     'move' => 'Премести',
     'copy' => 'Умножи',
@@ -111,5 +111,5 @@ return [
     'terms_of_service' => 'Услови коришћења',
 
     // OpenSearch
-    'opensearch_description' => 'Search :appName',
+    'opensearch_description' => 'Претражи :appName',
 ];
